@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+data/
+artifacts/
+scored.csv
+bench.json
+.venv/
+.ipynb_checkpoints/
