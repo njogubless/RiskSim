@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "risksim"
+version = "0.1.0"
+description = "GPU Monte Carlo credit and market risk: counter-based RNG, VaR/ES, Euler contributions, option pricing"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.24", "scipy>=1.10", "fastapi>=0.110", "pydantic>=2.5", "uvicorn>=0.27"]
+
+[project.optional-dependencies]
+gpu = ["cupy-cuda12x>=13"]
+dev = ["pytest>=8", "httpx>=0.27", "nvidia-cuda-nvrtc-cu12"]
+
+[project.scripts]
+risksim = "risksim.cli:main"
+
+[tool.setuptools]
+packages = ["risksim"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
